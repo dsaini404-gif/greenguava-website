@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --nav-h: 72px;
+  --green-deep: #1a3d2b;
+  --green-mid: #2d6a4f;
+  --green-bright: #40916c;
+  --green-accent: #52b788;
+  --green-light: #74c69d;
+  --green-pale: #d8f3dc;
+  --ink: #0f0f0e;
+  --ink-muted: #6b6b68;
+  --ink-faint: #9e9e9b;
+  --border: #e0dfd9;
+  --border-soft: #ebebea;
+  --off-white: #f7f7f5;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: #ffffff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Animations ── */
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scrollStrip { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.animate-spin-slow { animation: spin 40s linear infinite; }
+.animate-spin-medium { animation: spin 28s linear infinite reverse; }
+.animate-spin-fast { animation: spin 18s linear infinite; }
+.animate-fade-up { animation: fadeUp 0.6s ease forwards; }
+.animate-scroll-strip { animation: scrollStrip 30s linear infinite; }
+
+/* ── Typography ── */
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-mono { font-family: 'DM Mono', monospace; }
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--green-bright);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 20px;
+  height: 1px;
+  background: var(--green-bright);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  background: var(--green-mid);
+  border: none;
+  padding: 13px 30px;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.btn-primary:hover { background: var(--green-deep); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 13px 26px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  text-decoration: none;
+}
+.btn-ghost:hover { border-color: var(--green-bright); color: var(--green-mid); }
+
+/* ── Cards ── */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.card:hover {
+  box-shadow: 0 8px 32px rgba(26,61,43,0.08);
+  transform: translateY(-2px);
+}
+
+/* ── Service card hover ── */
+.service-card { transition: background 0.2s; }
+.service-card:hover { background: var(--green-pale); }
+
+/* ── Form ── */
+.form-input, .form-textarea, .form-select {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 4px;
+  padding: 12px 16px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--green-light); }
+.form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-select option { color: #000; background: #fff; }
+
+/* ── Section grid background ── */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.6;
+}
+
+/* ── Blog card image ── */
+.blog-img-pattern {
+  background-image: linear-gradient(var(--border-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
